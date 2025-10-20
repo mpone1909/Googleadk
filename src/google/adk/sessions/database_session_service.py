@@ -54,6 +54,8 @@ from tzlocal import get_localzone
 
 from . import _session_util
 from ..events.event import Event
+from ._session_util import extract_state_delta
+from ._session_util import merge_state
 from .base_session_service import BaseSessionService
 from .base_session_service import GetSessionConfig
 from .base_session_service import ListSessionsResponse
@@ -480,7 +482,7 @@ class DatabaseSessionService(BaseSessionService):
         sql_session.add(storage_user_state)
 
       # Extract state deltas
-      state_deltas = _session_util.extract_state_delta(state)
+      state_deltas = extract_state_delta(state)
       app_state_delta = state_deltas["app"]
       user_state_delta = state_deltas["user"]
       session_state = state_deltas["session"]
@@ -504,7 +506,7 @@ class DatabaseSessionService(BaseSessionService):
       sql_session.refresh(storage_session)
 
       # Merge states for response
-      merged_state = _merge_state(
+      merged_state = merge_state(
           storage_app_state.state, storage_user_state.state, session_state
       )
       session = storage_session.to_session(state=merged_state)
@@ -560,7 +562,7 @@ class DatabaseSessionService(BaseSessionService):
       session_state = storage_session.state
 
       # Merge states
-      merged_state = _merge_state(app_state, user_state, session_state)
+      merged_state = merge_state(app_state, user_state, session_state)
 
       # Convert storage session to session
       events = [e.to_event() for e in reversed(storage_events)]
@@ -604,7 +606,7 @@ class DatabaseSessionService(BaseSessionService):
       for storage_session in results:
         session_state = storage_session.state
         user_state = user_states_map.get(storage_session.user_id, {})
-        merged_state = _merge_state(app_state, user_state, session_state)
+        merged_state = merge_state(app_state, user_state, session_state)
         sessions.append(storage_session.to_session(state=merged_state))
       return ListSessionsResponse(sessions=sessions)
 
@@ -679,13 +681,3 @@ class DatabaseSessionService(BaseSessionService):
     # Also update the in-memory session
     await super().append_event(session=session, event=event)
     return event
-
-
-def _merge_state(app_state, user_state, session_state):
-  # Merge states for response
-  merged_state = copy.deepcopy(session_state)
-  for key in app_state.keys():
-    merged_state[State.APP_PREFIX + key] = app_state[key]
-  for key in user_state.keys():
-    merged_state[State.USER_PREFIX + key] = user_state[key]
-  return merged_state
