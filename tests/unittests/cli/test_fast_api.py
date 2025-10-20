@@ -239,13 +239,14 @@ def mock_session_service():
         session_data[app_name][user_id] = {}
 
       # Create the session
-      session = {
-          "id": session_id,
-          "app_name": app_name,
-          "user_id": user_id,
-          "events": [],
-          "state": state or {},
-      }
+      session = Session(
+        id=session_id,
+        app_name=app_name,
+        user_id=user_id,
+        events=[],
+        state=state or {},
+        last_update_time=0.0,
+      )
 
       session_data[app_name][user_id][session_id] = session
       return session
@@ -272,14 +273,14 @@ def mock_session_service():
       """Append an event to a session."""
       # Update session state if event has state_delta
       if event.actions and event.actions.state_delta:
-        session["state"].update(event.actions.state_delta)
+        session.state.update(event.actions.state_delta)
 
       # Add event to session events
-      session["events"].append(event.model_dump())
+      session.events.append(event.model_dump())
 
       # Update the session in storage
-      session_data[session["app_name"]][session["user_id"]][
-          session["id"]
+      session_data[session.app_name][session.user_id][
+          session.id
       ] = session
 
       return event
@@ -465,7 +466,7 @@ async def create_test_session(
       state={},
   )
 
-  logger.info(f"Created test session: {session['id']}")
+  logger.info(f"Created test session: {session.id}")
   return test_session_info
 
 

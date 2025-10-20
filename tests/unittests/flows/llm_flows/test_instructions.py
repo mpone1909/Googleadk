@@ -54,11 +54,11 @@ async def _create_invocation_context(
 @pytest.mark.asyncio
 async def test_build_system_instruction():
   request = LlmRequest(
-      model="gemini-1.5-flash",
+      model="gemini-2.5-flash",
       config=types.GenerateContentConfig(system_instruction=""),
   )
   agent = Agent(
-      model="gemini-1.5-flash",
+      model="gemini-2.5-flash",
       name="agent",
       instruction=("""Use the echo_info tool to echo { customerId }, \
 {{customer_int  }, {  non-identifier-float}}, \
@@ -97,11 +97,11 @@ async def test_function_system_instruction():
     )
 
   request = LlmRequest(
-      model="gemini-1.5-flash",
+      model="gemini-2.5-flash",
       config=types.GenerateContentConfig(system_instruction=""),
   )
   agent = Agent(
-      model="gemini-1.5-flash",
+      model="gemini-2.5-flash",
       name="agent",
       instruction=build_function_instruction,
   )
@@ -142,11 +142,11 @@ async def test_async_function_system_instruction():
     )
 
   request = LlmRequest(
-      model="gemini-1.5-flash",
+      model="gemini-2.5-flash",
       config=types.GenerateContentConfig(system_instruction=""),
   )
   agent = Agent(
-      model="gemini-1.5-flash",
+      model="gemini-2.5-flash",
       name="agent",
       instruction=build_function_instruction,
   )
@@ -177,18 +177,18 @@ async def test_async_function_system_instruction():
 @pytest.mark.asyncio
 async def test_global_system_instruction():
   sub_agent = Agent(
-      model="gemini-1.5-flash",
+      model="gemini-2.5-flash",
       name="sub_agent",
       instruction="This is the sub agent instruction.",
   )
   root_agent = Agent(
-      model="gemini-1.5-flash",
+      model="gemini-2.5-flash",
       name="root_agent",
       global_instruction="This is the global instruction.",
       sub_agents=[sub_agent],
   )
   request = LlmRequest(
-      model="gemini-1.5-flash",
+      model="gemini-2.5-flash",
       config=types.GenerateContentConfig(system_instruction=""),
   )
   invocation_context = await testing_utils.create_invocation_context(
@@ -221,18 +221,18 @@ async def test_function_global_system_instruction():
     return "This is the global instruction."
 
   sub_agent = Agent(
-      model="gemini-1.5-flash",
+      model="gemini-2.5-flash",
       name="sub_agent",
       instruction=sub_agent_si,
   )
   root_agent = Agent(
-      model="gemini-1.5-flash",
+      model="gemini-2.5-flash",
       name="root_agent",
       global_instruction=root_agent_gi,
       sub_agents=[sub_agent],
   )
   request = LlmRequest(
-      model="gemini-1.5-flash",
+      model="gemini-2.5-flash",
       config=types.GenerateContentConfig(system_instruction=""),
   )
   invocation_context = await testing_utils.create_invocation_context(
@@ -265,18 +265,18 @@ async def test_async_function_global_system_instruction():
     return "This is the global instruction."
 
   sub_agent = Agent(
-      model="gemini-1.5-flash",
+      model="gemini-2.5-flash",
       name="sub_agent",
       instruction=sub_agent_si,
   )
   root_agent = Agent(
-      model="gemini-1.5-flash",
+      model="gemini-2.5-flash",
       name="root_agent",
       global_instruction=root_agent_gi,
       sub_agents=[sub_agent],
   )
   request = LlmRequest(
-      model="gemini-1.5-flash",
+      model="gemini-2.5-flash",
       config=types.GenerateContentConfig(system_instruction=""),
   )
   invocation_context = await testing_utils.create_invocation_context(
@@ -303,11 +303,11 @@ async def test_async_function_global_system_instruction():
 @pytest.mark.asyncio
 async def test_build_system_instruction_with_namespace():
   request = LlmRequest(
-      model="gemini-1.5-flash",
+      model="gemini-2.5-flash",
       config=types.GenerateContentConfig(system_instruction=""),
   )
   agent = Agent(
-      model="gemini-1.5-flash",
+      model="gemini-2.5-flash",
       name="agent",
       instruction=(
           """Use the echo_info tool to echo { customerId }, {app:key}, {user:key}, {a:key}."""

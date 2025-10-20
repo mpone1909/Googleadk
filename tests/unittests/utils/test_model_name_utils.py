@@ -26,7 +26,7 @@ class TestExtractModelName:
   def test_extract_model_name_simple_model(self):
     """Test extraction of simple model names."""
     assert extract_model_name('gemini-2.5-pro') == 'gemini-2.5-pro'
-    assert extract_model_name('gemini-1.5-flash') == 'gemini-1.5-flash'
+    assert extract_model_name('gemini-2.5-flash') == 'gemini-2.5-flash'
     assert extract_model_name('gemini-1.0-pro') == 'gemini-1.0-pro'
     assert extract_model_name('claude-3-sonnet') == 'claude-3-sonnet'
     assert extract_model_name('gpt-4') == 'gpt-4'
@@ -76,7 +76,7 @@ class TestIsGeminiModel:
   def test_is_gemini_model_simple_names(self):
     """Test Gemini model detection with simple model names."""
     assert is_gemini_model('gemini-2.5-pro') is True
-    assert is_gemini_model('gemini-1.5-flash') is True
+    assert is_gemini_model('gemini-2.5-flash') is True
     assert is_gemini_model('gemini-1.0-pro') is True
     assert is_gemini_model('gemini-2.0-flash-001') is True
     assert is_gemini_model('claude-3-sonnet') is False
@@ -218,7 +218,7 @@ class TestModelNameUtilsIntegration:
   def test_model_classification_consistency(self):
     """Test that model classification functions are consistent."""
     test_models = [
-        'gemini-1.5-flash',
+        'gemini-2.5-flash',
         'gemini-2.0-flash',
         'gemini-2.5-pro',
         'gemini-3.0-pro',
@@ -258,8 +258,8 @@ class TestModelNameUtilsIntegration:
     """Test that path-based and simple model names are classified consistently."""
     model_pairs = [
         (
-            'gemini-1.5-flash',
-            'projects/123/locations/us-central1/publishers/google/models/gemini-1.5-flash',
+            'gemini-2.5-flash',
+            'projects/123/locations/us-central1/publishers/google/models/gemini-2.5-flash',
         ),
         (
             'gemini-2.0-flash',

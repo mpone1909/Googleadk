@@ -46,7 +46,7 @@ class TestVertexAiSearchToolHelperFunctions:
   def test_extract_model_name_simple_model(self):
     """Test extraction of simple model names."""
     assert extract_model_name('gemini-2.5-pro') == 'gemini-2.5-pro'
-    assert extract_model_name('gemini-1.5-flash') == 'gemini-1.5-flash'
+    assert extract_model_name('gemini-2.5-flash') == 'gemini-2.5-flash'
     assert extract_model_name('gemini-1.0-pro') == 'gemini-1.0-pro'
     assert extract_model_name('claude-3-sonnet') == 'claude-3-sonnet'
 
@@ -66,7 +66,7 @@ class TestVertexAiSearchToolHelperFunctions:
   def test_is_gemini_model_simple_names(self):
     """Test Gemini model detection with simple model names."""
     assert is_gemini_model('gemini-2.5-pro') is True
-    assert is_gemini_model('gemini-1.5-flash') is True
+    assert is_gemini_model('gemini-2.5-flash') is True
     assert is_gemini_model('gemini-1.0-pro') is True
     assert is_gemini_model('claude-3-sonnet') is False
     assert is_gemini_model('gpt-4') is False

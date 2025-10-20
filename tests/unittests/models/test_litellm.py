@@ -1880,11 +1880,11 @@ def test_gemini_via_litellm_warning_vertex_ai(monkeypatch):
   with warnings.catch_warnings(record=True) as w:
     warnings.simplefilter("always")
     # Test with Vertex AI Gemini via LiteLLM
-    LiteLlm(model="vertex_ai/gemini-1.5-flash")
+    LiteLlm(model="vertex_ai/gemini-2.5-flash")
     assert len(w) == 1
     assert issubclass(w[0].category, UserWarning)
     assert "[GEMINI_VIA_LITELLM]" in str(w[0].message)
-    assert "vertex_ai/gemini-1.5-flash" in str(w[0].message)
+    assert "vertex_ai/gemini-2.5-flash" in str(w[0].message)
 
 
 def test_gemini_via_litellm_warning_suppressed(monkeypatch):

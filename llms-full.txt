@@ -20464,7 +20464,7 @@ result.",
 },
 "BaseLlm": {
 "description": "The BaseLLM class.\n\nAttributes:\n
-model: The name of the LLM, e.g. gemini-1.5-flash or gemini-1.5-flash-001.",
+model: The name of the LLM, e.g. gemini-2.5-flash or gemini-2.0-flash-001.",
 "properties": {
 "model": {
 "title": "Model",
@@ -28270,11 +28270,11 @@ pydantic model google.adk.models.BaseLlm¶
 Bases: BaseModel
 The BaseLLM class.
 model¶
-The name of the LLM, e.g. gemini-1.5-flash or gemini-1.5-flash-001.
+The name of the LLM, e.g. gemini-2.5-flash or gemini-2.5-flash-001.
 Show JSON schema{
 "title": "BaseLlm",
 "description": "The BaseLLM class.\n\nAttributes:\n
-model: The name of the LLM, e.g. gemini-1.5-flash or gemini-1.5-flash-001.",
+model: The name of the LLM, e.g. gemini-2.5-flash or gemini-2.5-flash-001.",
 "type": "object",
 "properties": {
 "model": {
@@ -28289,7 +28289,7 @@ model: The name of the LLM, e.g. gemini-1.5-flash or gemini-1.5-flash-001.",
 Fields:
 model (str)
 field model: str [Required]¶
-The name of the LLM, e.g. gemini-1.5-flash or gemini-1.5-flash-001.
+The name of the LLM, e.g. gemini-2.5-flash or gemini-2.5-flash-001.
 classmethod supported_models()¶
 Returns a list of supported models in regex for LlmRegistry.
 Return type:
@@ -28327,7 +28327,7 @@ model: The name of the Gemini model.",
 "type": "object",
 "properties": {
 "model": {
-"default": "gemini-1.5-flash",
+"default": "gemini-2.5-flash",
 "title": "Model",
 "type": "string"
 }
@@ -28335,8 +28335,8 @@ model: The name of the Gemini model.",
 }
 Fields:
 model (str)
-field model: str = 'gemini-1.5-flash'¶
-The name of the LLM, e.g. gemini-1.5-flash or gemini-1.5-flash-001.
+field model: str = 'gemini-2.5-flash'¶
+The name of the LLM, e.g. gemini-2.5-flash or gemini-2.5-flash-001.
 static supported_models()¶
 Provides the list of supported models.
 Return type:
