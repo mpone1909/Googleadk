@@ -15,7 +15,8 @@
 """Defines the interface to support a model."""
 
 from .base_llm import BaseLlm
-from .gemma_llm import Gemma
+from .gemma_llm import Gemma3GeminiAPI
+from .gemma_llm import Gemma3Ollama
 from .google_llm import Gemini
 from .llm_request import LlmRequest
 from .llm_response import LlmResponse
@@ -24,10 +25,12 @@ from .registry import LLMRegistry
 __all__ = [
     'BaseLlm',
     'Gemini',
-    'Gemma',
+    'Gemma3GeminiAPI',
+    'Gemma3Ollama',
     'LLMRegistry',
 ]
 
 
 LLMRegistry.register(Gemini)
-LLMRegistry.register(Gemma)
+LLMRegistry.register(Gemma3GeminiAPI)
+LLMRegistry.register(Gemma3Ollama)
