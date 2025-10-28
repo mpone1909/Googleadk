@@ -42,6 +42,7 @@ from ...tools.base_tool import BaseTool
 from ...tools.tool_confirmation import ToolConfirmation
 from ...tools.tool_context import ToolContext
 from ...utils.context_utils import Aclosing
+from ...utils.error_messages import format_not_found_error
 
 if TYPE_CHECKING:
   from ...agents.llm_agent import LlmAgent
@@ -716,10 +717,25 @@ def _get_tool(
 ):
   """Returns the tool corresponding to the function call."""
   if function_call.name not in tools_dict:
-    raise ValueError(
-        f'Function {function_call.name} is not found in the tools_dict:'
-        f' {tools_dict.keys()}.'
+    error_msg = format_not_found_error(
+        item_name=function_call.name,
+        item_type='tool',
+        available_items=list(tools_dict.keys()),
+        causes=[
+            (
+                'LLM hallucinated the function name - review agent instruction'
+                ' clarity'
+            ),
+            'Tool not registered - verify agent.tools list',
+            'Name mismatch - check for typos',
+        ],
+        fixes=[
+            'Review agent instruction to ensure tool usage is clear',
+            'Verify tool is included in agent.tools list',
+            'Check for typos in function name',
+        ],
     )
+    raise ValueError(error_msg)
 
   return tools_dict[function_call.name]
 
