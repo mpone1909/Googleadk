@@ -370,7 +370,7 @@ class RemoteA2aAgent(BaseAgent):
       if not event.content or not event.content.parts:
         continue
 
-      for part in event.content.parts:
+      for part in reversed(event.content.parts):
 
         converted_part = self._genai_part_converter(part)
         if converted_part:
