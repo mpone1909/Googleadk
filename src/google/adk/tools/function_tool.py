@@ -102,6 +102,7 @@ class FunctionTool(BaseTool):
 
     Currently handles:
     - Converting JSON dictionaries to Pydantic model instances where expected
+    - Converting lists of JSON dictionaries to lists of Pydantic model instances
 
     Future extensions could include:
     - Type coercion for other complex types
@@ -129,8 +130,36 @@ class FunctionTool(BaseTool):
           if len(non_none_types) == 1:
             target_type = non_none_types[0]
 
+        # Check if the target type is a list
+        if get_origin(target_type) is list:
+          list_args = get_args(target_type)
+          if list_args:
+            element_type = list_args[0]
+
+            # Check if the element type is a Pydantic model
+            if inspect.isclass(element_type) and issubclass(
+                element_type, pydantic.BaseModel
+            ):
+              # Skip conversion if the value is None
+              if args[param_name] is None:
+                continue
+
+              # Convert list elements to Pydantic models
+              if isinstance(args[param_name], list):
+                converted_list = []
+                for item in args[param_name]:
+                  try:
+                    converted_list.append(element_type.model_validate(item))
+                  except Exception as e:
+                    # Skip items that fail validation
+                    logger.warning(
+                        f"Skipping item in '{param_name}': "
+                        f'Failed to convert to {element_type.__name__}: {e}'
+                    )
+                converted_args[param_name] = converted_list
+
         # Check if the target type is a Pydantic model
-        if inspect.isclass(target_type) and issubclass(
+        elif inspect.isclass(target_type) and issubclass(
             target_type, pydantic.BaseModel
         ):
           # Skip conversion if the value is None and the parameter is Optional
